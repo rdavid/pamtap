@@ -18,7 +18,7 @@ PASS=s3cr3t
 SVC=/etc/pam.d/$SERVICE
 printf 'auth sufficient %s/%s\nauth required pam_permit.so\n' \
 	"$(pwd)" "$MODULE" | sudo tee "$SVC" >/dev/null
-trap 'sudo rm --force "$SVC"' EXIT
-rm --force "$LOG"
+trap 'sudo rm -f "$SVC"' EXIT
+rm -f "$LOG"
 printf '%s\n' "$PASS" | pamtester "$SERVICE" "$(id --user --name)" authenticate
 grep --quiet "user:$(id --user --name), pass:$PASS," "$LOG"

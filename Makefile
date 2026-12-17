@@ -14,13 +14,13 @@ main.o: main.c
 	$(CC) $(CFLAGS) -c main.c
 
 install: main.o
-	sudo ld -x --shared -o $(LIBDIR)/$(MODULE) main.o
+	sudo ld -x -shared -o $(LIBDIR)/$(MODULE) main.o
 
 clean:
 	rm -f main.o $(MODULE)
 
 $(MODULE): main.o
-	ld -x --shared -o $(MODULE) main.o
+	ld -x -shared -o $(MODULE) main.o
 
 test: $(MODULE)
 	sh test.sh $(MODULE)
