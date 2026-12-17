@@ -33,13 +33,18 @@ jobs:
           key: actionlint-1.7.12-${{ runner.os }}
       - if: steps.cache.outputs.cache-hit != 'true'
         run: |
-          srv=https://raw.githubusercontent.com/rhysd/actionlint
+          srv=https://github.com/rhysd/actionlint
           ver=1.7.12
+          url=$srv/releases/download/v$ver/actionlint_${ver}_linux_amd64.tar.gz
+          sha=8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8
           curl \
             --fail \
             --location \
-            --silent \
+            --output actionlint.tar.gz \
+            --retry 3 \
             --show-error \
-            "$srv/v$ver/scripts/download-actionlint.bash" |
-            bash -s "$ver"
+            --silent \
+            "$url"
+          echo "$sha  actionlint.tar.gz" | sha256sum --check
+          tar --extract --file actionlint.tar.gz --gzip actionlint
       - run: ./actionlint

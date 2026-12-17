@@ -40,6 +40,7 @@ jobs:
           srv=https://github.com/siderolabs/conform
           ver=0.1.0-alpha.32
           url=$srv/releases/download/v$ver/conform-linux-amd64
+          sha=b1fb68219577f49216170cc6f56ef9c8286a9a4f4a6a1e02cc5881319be683a4
           curl \
             --fail \
             --location \
@@ -48,6 +49,7 @@ jobs:
             --show-error \
             --silent \
             "$url"
+          echo "$sha  conform" | sha256sum --check
           chmod +x conform
           if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
             ./conform enforce --base-branch "origin/$GITHUB_BASE_REF"

@@ -5,6 +5,7 @@ name: cppcheck
 'on':
   pull_request:
     paths: &paths
+      - .github/workflows/cppcheck.yml
       - main.c
   push:
     branches: [master]

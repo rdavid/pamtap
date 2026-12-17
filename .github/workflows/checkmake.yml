@@ -5,6 +5,7 @@ name: checkmake
 'on':
   pull_request:
     paths: &paths
+      - .github/workflows/checkmake.yml
       - Makefile
   push:
     branches: [master]
@@ -37,7 +38,14 @@ jobs:
           key: checkmake-0.3.2-${{ runner.os }}
       - if: steps.cache.outputs.cache-hit != 'true'
         run: |
-          curl --location --output "$CM_BIN" --silent "$CM_URL"
+          curl \
+            --fail \
+            --location \
+            --output "$CM_BIN" \
+            --retry 3 \
+            --show-error \
+            --silent \
+            "$CM_URL"
           echo "$CM_SHA  $CM_BIN" | sha256sum --check
           chmod +x "$CM_BIN"
       - run: "$CM_BIN Makefile"

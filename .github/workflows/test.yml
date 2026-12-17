@@ -5,6 +5,7 @@ name: test
 'on':
   pull_request:
     paths: &paths
+      - .github/workflows/test.yml
       - Makefile
       - main.c
       - test.sh
