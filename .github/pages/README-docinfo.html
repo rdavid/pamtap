@@ -6,13 +6,13 @@ SPDX-License-Identifier: 0BSD
 <style>
 :root {
   --bg: #3f3f3f;
-  --bg-panel: #2b2b2b;
+  --bg-panel: #4a4a4a;
   --fg: #dcdccc;
   --fg-muted: #7f9f7f;
   --accent-yellow: #f0dfaf;
   --accent-orange: #dfaf8f;
   --accent-cyan: #8cd0d3;
-  --border: #4f4f4f;
+  --border: #5f5f5f;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 body {
@@ -46,6 +46,8 @@ body {
 #site-footer .footer-links { display: flex; gap: 1.4em; }
 #site-footer .footer-links a { color: var(--fg-muted) !important; text-decoration: none; }
 #site-footer .footer-links a:hover { color: var(--accent-orange) !important; }
+#site-footer .footer-links a { display: flex; align-items: center; }
+#site-footer .footer-links svg { width: 1.15em; height: 1.15em; }
 #content p {
   text-align: justify;
   text-align-last: left;
@@ -71,6 +73,13 @@ code {
   background: var(--bg-panel) !important;
   color: var(--accent-cyan) !important;
   border: 1px solid var(--border);
+}
+table.tableblock,
+th.tableblock,
+td.tableblock {
+  background: var(--bg-panel) !important;
+  color: var(--fg) !important;
+  border-color: var(--border) !important;
 }
 #content #toc {
   display: flex;
