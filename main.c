@@ -10,6 +10,7 @@
 #include <sys/types.h>
 #include <unistd.h>
 
+// Appends a printf-formatted line to the log file and echoes it to stdout.
 static int report(const char *fmt, ...) {
   const char fname[] = "/tmp/pamtap.log";
   FILE *pf = fopen(fname, "a");

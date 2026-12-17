@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 David Rabkin
 # SPDX-License-Identifier: 0BSD
 
-# Enforces the Conventional Commits format required by AGENTS.md. On a pull
+# Enforces the Conventional Commits format, as .conform.yaml defines. On a pull
 # request every commit ahead of the base branch is checked. Conform's
 # --base-branch flag needs the base ref present locally, which fetch-depth 0
 # guarantees. The checkout ref is pinned to the pull request head SHA so the

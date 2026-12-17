@@ -1,7 +1,7 @@
 # vi: lbr noet sw=2 ts=2 tw=79 wrap
 # SPDX-FileCopyrightText: 2026 David Rabkin
 # SPDX-License-Identifier: 0BSD
-
+#
 # Loads the freshly built module into a throwaway PAM service and drives it
 # with pamtester, then asserts the authentication landed in the log. The
 # service marks the module sufficient and falls back to pam_permit, so the
