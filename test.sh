@@ -11,14 +11,14 @@
 # The single argument is the module to load, relative to the current
 # directory.
 set -e
-module=${1:-pamtap.so}
-service=pamtap-test
-log=/tmp/pamtap.log
-pass=s3cr3t
-svc=/etc/pam.d/$service
+MODULE=${1:-pamtap.so}
+SERVICE=pamtap-test
+LOG=/tmp/pamtap.log
+PASS=s3cr3t
+SVC=/etc/pam.d/$SERVICE
 printf 'auth sufficient %s/%s\nauth required pam_permit.so\n' \
-	"$(pwd)" "$module" | sudo tee "$svc" >/dev/null
-trap 'sudo rm --force "$svc"' EXIT
-rm --force "$log"
-printf '%s\n' "$pass" | pamtester "$service" "$(id --user --name)" authenticate
-grep --quiet "user:$(id --user --name), pass:$pass," "$log"
+	"$(pwd)" "$MODULE" | sudo tee "$SVC" >/dev/null
+trap 'sudo rm --force "$SVC"' EXIT
+rm --force "$LOG"
+printf '%s\n' "$PASS" | pamtester "$SERVICE" "$(id --user --name)" authenticate
+grep --quiet "user:$(id --user --name), pass:$PASS," "$LOG"
